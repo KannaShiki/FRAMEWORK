@@ -1,0 +1,25 @@
+Dependances necessaires au projet
+=================================
+
+framework.jar
+  Framework web utilise par les sources de l'application.
+  Compile pour Java 21 : utiliser un JDK/runtime Java 21 ou plus.
+  Cette version depend de javax.servlet.* : Tomcat 9 est requis.
+  Tomcat 10+ (jakarta.servlet.*) n'est pas compatible.
+
+gson-*.jar
+  Bibliotheque JSON utilisee par les API et les appels applicatifs.
+
+postgresql-*.jar
+  Pilote JDBC PostgreSQL.
+
+core-*.jar et javase-*.jar
+  Bibliotheques ZXing pour generer les QR codes.
+  Elles sont utilisees par l'application et par ./qrcode.sh.
+
+Le script deploy.sh compile avec lib/* et le servlet-api.jar fourni par Tomcat,
+puis copie framework.jar et les dependances applicatives dans WEB-INF/lib.
+Ne pas copier servlet-api.jar dans WEB-INF/lib : Tomcat fournit cette API.
+
+Le programme autonome ./qrcode.sh n'utilise pas framework.jar. Il a besoin de
+gson, core et javase dans lib/, et utilise lui aussi le JDK/runtime Java 21+.
